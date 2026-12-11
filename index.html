@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ЗАО АМКОДОР-УНИКАБ — Энергомеханический отдел | Инженер-механик Геннадий</title>
+<meta name="description" content="Инженер-механик Геннадий, Молодечно — ремонт металлообрабатывающего оборудования: токарные, фрезерные, шлифовальные станки.">
+<style>
+:root{
+  --red:#D7261E; --red-dark:#A81A14; --graphite:#17191D; --steel:#23262D;
+  --light:#F4F2ED; --yellow:#FFC400; --grey:#8A8E96; --card:#1E2128;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Segoe UI',Arial,sans-serif;background:var(--graphite);color:#fff;line-height:1.6;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+.container{max-width:1150px;margin:0 auto;padding:0 20px}
+header{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(23,25,29,.95);backdrop-filter:blur(8px);border-bottom:2px solid var(--red)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:68px}
+.logo{display:flex;align-items:center;gap:12px;font-weight:900;letter-spacing:.5px}
+.logo-gear{width:42px;height:42px;flex-shrink:0;animation:spin 8s linear infinite}
+.logo small{display:block;font-size:11px;font-weight:600;color:var(--yellow);letter-spacing:2px}
+.logo b{font-size:19px}
+.logo b span{color:var(--red)}
+nav.links{display:flex;gap:22px;font-size:14.5px;font-weight:600}
+nav.links a{opacity:.85;transition:.2s} nav.links a:hover{color:var(--yellow);opacity:1}
+.btn{display:inline-block;background:var(--red);color:#fff;padding:13px 28px;border-radius:8px;font-weight:800;border:none;cursor:pointer;transition:.2s;font-size:15px}
+.btn:hover{background:var(--red-dark);transform:translateY(-1px)}
+.btn-yellow{background:var(--yellow);color:#111}
+.btn-yellow:hover{background:#e0ac00}
+.burger{display:none;background:none;border:none;color:#fff;font-size:28px;cursor:pointer}
+/* HERO */
+.hero{position:relative;padding:140px 0 70px;background:radial-gradient(1000px 500px at 80% 10%,#2b2f38 0%,var(--graphite) 60%),linear-gradient(180deg,#1b1e24,#17191D);overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.badge{display:inline-block;background:#2A2E37;border:1px solid #3a3f4b;padding:7px 14px;border-radius:20px;font-size:13px;margin-bottom:18px;color:var(--yellow);font-weight:700}
+.hero h1{font-size:46px;line-height:1.08;font-weight:900;margin-bottom:16px}
+.hero h1 span{color:var(--red)}
+.hero p.lead{color:#C9CCD3;font-size:17px;margin-bottom:26px;max-width:520px}
+.hero-cta{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:28px}
+.hero-stats{display:flex;gap:28px;flex-wrap:wrap}
+.hstat b{font-size:26px;display:block;color:var(--yellow)} .hstat span{font-size:13px;color:var(--grey)}
+.gears-box{position:relative;height:380px;display:flex;align-items:center;justify-content:center}
+.gear{position:absolute;opacity:.95;filter:drop-shadow(0 10px 25px rgba(0,0,0,.5))}
+.g1{width:230px;height:230px;animation:spin 14s linear infinite}
+.g2{width:160px;height:160px;left:8%;bottom:8%;animation:spinRev 10s linear infinite}
+.g3{width:90px;height:90px;right:12%;top:6%;animation:spin 7s linear infinite}
+.gear-card{position:relative;z-index:2;background:rgba(30,33,40,.92);border:1px solid #363c47;border-radius:16px;padding:22px 24px;max-width:300px;box-shadow:0 20px 50px rgba(0,0,0,.5)}
+.gear-card h3{color:var(--yellow);font-size:15px;margin-bottom:8px}
+.gear-card p{font-size:13.5px;color:#C9CCD3}
+.gear-card .phone{font-size:20px;font-weight:900;margin-top:10px}
+@keyframes spin{to{transform:rotate(360deg)}} @keyframes spinRev{to{transform:rotate(-360deg)}}
+.strip{background:var(--red);color:#fff;padding:12px 0;overflow:hidden;white-space:nowrap;font-weight:800;letter-spacing:1px}
+.strip span{margin:0 22px}
+/* SECTIONS */
+section{padding:70px 0}
+.sec-title{font-size:32px;font-weight:900;margin-bottom:8px}
+.sec-title span{color:var(--red)}
+.sec-sub{color:var(--grey);margin-bottom:32px;max-width:680px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.card{background:var(--card);border:1px solid #2f333d;border-radius:14px;padding:26px;transition:.2s}
+.card:hover{border-color:var(--red);transform:translateY(-3px)}
+.card .icon{font-size:34px;margin-bottom:12px}
+.card h3{margin-bottom:8px;font-size:18px}
+.card p{color:#B9BDC6;font-size:14.5px}
+.tag{display:inline-block;font-size:12px;background:#2A2E37;border-radius:6px;padding:3px 9px;color:var(--yellow);margin-bottom:10px;font-weight:700}
+/* mechanic */
+.mech{background:linear-gradient(180deg,#1C1F26,#17191D);border-top:1px solid #2a2e37;border-bottom:1px solid #2a2e37}
+.mech-box{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:start}
+.person{background:#fff;color:#17191D;border-radius:16px;padding:28px;display:flex;gap:20px;align-items:center}
+.avatar{width:92px;height:92px;border-radius:50%;background:linear-gradient(135deg,var(--red),#5a0e0a);display:flex;align-items:center;justify-content:center;font-size:38px;flex-shrink:0;color:#fff;font-weight:900}
+.person h3{font-size:20px} .person .role{color:var(--red);font-weight:800;font-size:13px;text-transform:uppercase;letter-spacing:.5px}
+.person p{font-size:14px;color:#444;margin-top:6px}
+.check{list-style:none;margin-top:16px} .check li{padding:9px 0 9px 32px;position:relative;font-size:14.5px;color:#D6D9DF}
+.check li::before{content:"⚙";position:absolute;left:0;color:var(--yellow)}
+/* news */
+.news-card{background:var(--card);border-radius:14px;overflow:hidden;border:1px solid #2f333d}
+.news-img{height:150px;display:flex;align-items:center;justify-content:center;font-size:52px;background:linear-gradient(135deg,#2a2e37,#17191D)}
+.news-body{padding:20px} .news-date{font-size:12px;color:var(--yellow);font-weight:800}
+.news-body h3{font-size:16.5px;margin:8px 0} .news-body p{font-size:14px;color:#B9BDC6}
+/* contacts */
+.contacts{background:#101216;border-top:3px solid var(--red)}
+.c-grid{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.c-info div{background:var(--card);border-radius:12px;padding:18px 20px;margin-bottom:14px;border:1px solid #2c313b}
+.c-info b{color:var(--yellow)}
+form{background:var(--card);border-radius:14px;padding:26px;border:1px solid #2f333d}
+label{font-size:13px;color:#B9BDC6;display:block;margin:12px 0 6px}
+input,select,textarea{width:100%;padding:12px 14px;border-radius:8px;border:1px solid #3a3f4b;background:#14161B;color:#fff;font-size:15px}
+input:focus,textarea:focus,select:focus{outline:2px solid var(--red);border-color:var(--red)}
+footer{padding:26px 0;color:var(--grey);font-size:13px;text-align:center;border-top:1px solid #2a2e37}
+#toast{position:fixed;bottom:24px;right:24px;background:#1f9d55;color:#fff;padding:14px 20px;border-radius:10px;font-weight:700;display:none;z-index:200;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+@media(max-width:900px){
+  .hero-grid,.grid3,.grid2,.mech-box,.c-grid{grid-template-columns:1fr}
+  .hero h1{font-size:34px} nav.links{display:none}
+  nav.links.open{display:flex;position:absolute;top:68px;left:0;right:0;background:#1c1f26;flex-direction:column;padding:18px 24px;gap:14px;border-bottom:2px solid var(--red)}
+  .burger{display:block} .gears-box{height:320px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container nav">
+    <div class="logo">
+      <svg class="logo-gear" viewBox="0 0 100 100" fill="none"><path d="M50 20l4 8 8-4 6 6-4 8 8 4v9l-8 4 4 8-6 6-8-4-4 8h-9l-4-8-8 4-6-6 4-8-8-4v-9l8-4-4-8 6-6 8 4 4-8h9z" fill="#D7261E"/><circle cx="50" cy="50" r="14" fill="#FFC400"/><circle cx="50" cy="50" r="6" fill="#17191D"/></svg>
+      <div><small>ЗАО • МОЛОДЕЧНО • С 1927 ГОДА</small><b>АМКОДОР <span>УНИКАБ</span></b></div>
+    </div>
+    <nav class="links" id="menu">
+      <a href="#about">Об отделе</a>
+      <a href="#mechanic">Инженер-механик</a>
+      <a href="#services">Работы ЭМО</a>
+      <a href="#news">Новости</a>
+      <a href="#contacts">Контакты ЭМО</a>
+    </nav>
+    <div style="display:flex;gap:10px;align-items:center">
+      <a href="#contacts" class="btn" style="padding:10px 20px">Заявка</a>
+      <button class="burger" onclick="document.getElementById('menu').classList.toggle('open')">☰</button>
+    </div>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="container hero-grid">
+    <div>
+      <div class="badge">⚙ Энергомеханический отдел • ЗАО Амкодор-Уникаб • Молодечно</div>
+      <h1>Энергомеханический отдел <span>без простоев</span></h1>
+      <p class="lead">Не завод в целом — а его служба ЭМО. Механика: ремонт токарных, фрезерных, шлифовальных станков. Энергетика: электрика, компрессоры, отопление, кран-балки. ТО и аварийные выезды в цех.</p>
+      <div class="hero-cta">
+        <a href="#contacts" class="btn">Оставить заявку в ЭМО</a>
+        <a href="#services" class="btn btn-yellow">Работы отдела</a>
+      </div>
+      <div class="hero-stats">
+        <div class="hstat"><b>400+</b><span>единиц оборудования</span></div>
+        <div class="hstat"><b>2 службы</b><span>механики + энергетики</span></div>
+        <div class="hstat"><b>24/7</b><span>аварийные выезды</span></div>
+      </div>
+    </div>
+    <div class="gears-box">
+      <svg class="gear g1" viewBox="0 0 100 100"><g fill="#3A3F4B" stroke="#FFC400" stroke-width="1.5"><path d="M50 10l6 12 12-6 9 9-6 12 12 6v14l-12 6 6 12-9 9-12-6-6 12H40l-6-12-12 6-9-9 6-12-12-6V43l12-6-6-12 9-9 12 6 6-12h10z"/><circle cx="50" cy="50" r="18" fill="#23262D"/><circle cx="50" cy="50" r="7" fill="#FFC400"/></g></svg>
+      <svg class="gear g2" viewBox="0 0 100 100"><g fill="#D7261E" stroke="#fff" stroke-width="1"><path d="M50 15l5 10 10-5 8 8-5 10 10 5v14l-10 5 5 10-8 8-10-5-5 10H40l-5-10-10 5-8-8 5-10-10-5V53l10-5-5-10 8-8 10 5 5-10h10z"/><circle cx="50" cy="50" r="15" fill="#17191D"/><circle cx="50" cy="50" r="6" fill="#fff"/></g></svg>
+      <svg class="gear g3" viewBox="0 0 100 100"><g fill="#FFC400"><path d="M50 12l5 10 10-5 8 8-5 10 10 5v20l-10 5 5 10-8 8-10-5-5 10H40l-5-10-10 5-8-8 5-10-10-5V40l10-5-5-10 8-8 10 5 5-10h10z"/><circle cx="50" cy="50" r="14" fill="#17191D"/></g></svg>
+      <div class="gear-card">
+        <h3>🛠 ДЕЖУРНЫЙ ЭМО</h3>
+        <p>Станок встал или нет света, воздуха, тепла? Геннадий — выезд по Молодечно, ул. Великий Гостинец, 38.</p>
+        <div class="phone"><a href="tel:+375291177654" style="color:#fff">+375 29 117-76-54</a></div>
+        <p style="font-size:12px;margin-top:6px">Геннадий • Пн–Пт 8:00–17:00 • аварийная линия круглосуточно</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="strip"><span>⚙ СТАНКИ</span>•<span>ЭЛЕКТРИКА</span>•<span>КОМПРЕССОРЫ</span>•<span>ОТОПЛЕНИЕ</span>•<span>КРАН-БАЛКИ</span>•<span>ГЕОМЕТРИЯ</span>•<span>ШПИНДЕЛИ</span>•<span>ТО 24/7</span>•<span>⚙ МЕХАНИКА</span>•<span>ЭНЕРГЕТИКА</span>•<span>ТО 24/7</span></div>
+
+<section id="about">
+  <div class="container">
+    <h2 class="sec-title">Энергомеханический <span>отдел</span></h2>
+    <p class="sec-sub">ЗАО «Амкодор-Уникаб», Молодечно. Отдел, а не завод: объединяем механиков и энергетиков, чтобы цеха не стояли.</p>
+    <div class="grid3">
+      <div class="card"><div class="icon">⚙️</div><h3>Механическая служба</h3><p>Токарные 16К20, фрезерные 6Р13, шлифовальные 3М151, сверлильные. Геометрия, шпиндели, ШВП, коробки подач.</p></div>
+      <div class="card"><div class="icon">⚡</div><h3>Энергетическая служба</h3><p>Электрика до 10 кВ, компрессоры и пневмосети, отопление, вентиляция, вода, освещение цехов.</p></div>
+      <div class="card"><div class="icon">🏗️</div><h3>Подъёмные и ТО</h3><p>Кран-балки, тельферы, ППР, паспорта оборудования. Выезд в цех за 30 минут, работаем 24/7.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="mechanic" class="mech">
+  <div class="container">
+    <h2 class="sec-title">Инженер-механик <span>ЭМО</span></h2>
+    <p class="sec-sub">Энергомеханический отдел ЗАО «Амкодор-Уникаб». Геннадий — механика станков, плюс рядом энергетики отдела.</p>
+    <div class="mech-box">
+      <div>
+        <div class="person">
+          <div class="avatar">Г</div>
+          <div>
+            <div class="role">Инженер-механик — Геннадий</div>
+            <h3>Геннадий</h3>
+            <p>Плановые ремонты станков, диагностика вибрации, лазерная центровка. ЭМО, Молодечно, ул. Великий Гостинец, 38.</p>
+            <p style="margin-top:8px"><b><a href="tel:+375291177654">+375 29 117-76-54</a></b> • <b><a href="mailto:vlasov@unikab.by">vlasov@unikab.by</a></b></p>
+          </div>
+        </div>
+        <ul class="check">
+          <li><b>Планово-предупредительный ремонт (ППР)</b> — графики, журналы, паспорта станков</li>
+          <li><b>Аварийная бригада</b> — выезд в цех за 30 минут, мобильная мастерская</li>
+          <li><b>Запчасти для станков</b> — подшипники, ремни, фрезы, резцы, масло СОЖ</li>
+          <li><b>Модернизация</b> — замена ЧПУ, установка УЦИ, энергоаудит</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="tag">КАК МЫ РАБОТАЕМ</div>
+        <h3>От заявки до запуска за 4 шага</h3>
+        <p style="margin:12px 0"><b style="color:var(--yellow)">01.</b> Заявка — звонок или форма ниже, фото поломки в мессенджер.<br>
+        <b style="color:var(--yellow)">02.</b> Диагностика — дефектовка, проверка геометрии, смета за 24 часа.<br>
+        <b style="color:var(--yellow)">03.</b> Ремонт — шабрение, замена ШВП и подшипников, ремонт шпинделей, сборка.<br>
+        <b style="color:var(--yellow)">04.</b> Испытания — обкатка под нагрузкой, гарантия 12 месяцев.</p>
+        <a href="#contacts" class="btn btn-yellow">Вызвать механика</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="services">
+  <div class="container">
+    <h2 class="sec-title">Работы <span>ЭМО</span></h2>
+    <p class="sec-sub">Механика + энергетика. Заявка в отдел — внутренним нарядом, гарантия 12 месяцев.</p>
+    <div class="grid3">
+      <div class="card"><div class="tag">МЕХАНИКА</div><h3>Токарные и фрезерные</h3><p>16К20, 6Р13: направляющие, бабки, коробки подач, суппорты. Геометрия по ГОСТ.</p></div>
+      <div class="card"><div class="tag">МЕХАНИКА</div><h3>Шлифовальные и сверлильные</h3><p>3М151, 2С132: шпиндели, смазка, балансировка, замена подшипников.</p></div>
+      <div class="card"><div class="tag">ЭНЕРГЕТИКА</div><h3>Электрика и ЧПУ</h3><p>До 10 кВ, ремонт шкафов, сервоприводов, стоек ЧПУ, УЦИ, освещение.</p></div>
+      <div class="card"><div class="tag">ЭНЕРГЕТИКА</div><h3>Компрессоры и воздух</h3><p>Винтовые и поршневые, осушители, пневмосети, утечки, давление в норме.</p></div>
+      <div class="card"><div class="tag">ЭНЕРГЕТИКА</div><h3>Тепло, вода, вентиляция</h3><p>Отопление, ИТП, насосы, вентиляция цехов, водоподготовка.</p></div>
+      <div class="card"><div class="tag">ЭМО</div><h3>Кран-балки и ТО</h3><p>Тельферы, кран-балки, ППР, журналы, паспорта. Аварийный выезд 24/7.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="news" style="padding-top:0">
+  <div class="container">
+    <h2 class="sec-title">Новости <span>отдела</span></h2>
+    <p class="sec-sub">Что нового в цехах: ремонты, станки, люди.</p>
+    <div class="grid3">
+      <div class="news-card"><div class="news-img">🏗️</div><div class="news-body"><div class="news-date">05.12.2026 • ЦЕХ</div><h3>Капремонт токарного 16К20 за 5 дней</h3><p>Шабрение направляющих, новая ШВП, ремонт бабки. Геометрия 0,02 мм — станок как новый.</p></div></div>
+      <div class="news-card"><div class="news-img">👨‍🏭</div><div class="news-body"><div class="news-date">28.11.2026 • ЛЮДИ</div><h3>Лучшая бригада механиков месяца</h3><p>Бригада капремонта выполнила 14 станков за месяц без рекламаций. Поздравляем!</p></div></div>
+      <div class="news-card"><div class="news-img">🤝</div><div class="news-body"><div class="news-date">11.12.2026 • ХОЛДИНГ</div><h3>Сотрудничество с регионами РФ</h3><p>Делегация Алтайского края посетила «АМКОДОР». Обсудили поставки узлов и сервисную сеть.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="contacts" class="contacts">
+  <div class="container">
+    <h2 class="sec-title">Контакты <span>ЭМО</span></h2>
+    <p class="sec-sub">Энергомеханический отдел ЗАО «Амкодор-Уникаб». Заявка — Геннадий перезвонит в течение часа.</p>
+    <div class="c-grid">
+      <div class="c-info">
+        <div>📍 <b>ЭМО, адрес:</b><br>222310, Молодечно, ул. Великий Гостинец, 38<br>Энергомеханический отдел, каб. 114</div>
+        <div>📞 <b>Геннадий, инженер-механик:</b><br><span style="font-size:22px;font-weight:900"><a href="tel:+375291177654">+375 29 117-76-54</a></span><br>Запчасти: +375 17 512-29-60</div>
+        <div>✉️ <b>Почта:</b><br><a href="mailto:vlasov@unikab.by">vlasov@unikab.by</a> — заявки и дефектные ведомости</div>
+        <div>🕗 <b>Режим:</b><br>Пн–Пт 8:00–17:00 • Аварийная служба — круглосуточно</div>
+      </div>
+      <form id="leadForm">
+        <h3>Заявка в ЭМО ⚙⚡</h3>
+        <p style="font-size:13px;color:var(--grey)">Станки, электрика, воздух, тепло, кран-балки</p>
+        <label>Ваше имя *</label><input required id="fName" placeholder="Иван Петров">
+        <label>Телефон *</label><input required id="fPhone" placeholder="+375 __ ___-__-__">
+        <label>Что случилось?</label>
+        <select id="fType"><option>Станок встал — токарный / фрезерный</option><option>Электрика / ЧПУ / нет питания</option><option>Нет воздуха / компрессор / пневматика</option><option>Отопление / вода / вентиляция</option><option>Кран-балка / подъёмные</option><option>ТО и ППР цеха</option></select>
+        <label>Описание</label><textarea id="fMsg" rows="3" placeholder="Например: 16К20 шумит бабка, люфт суппорта..."></textarea>
+        <button class="btn" type="submit" style="width:100%;margin-top:16px">Отправить заявку</button>
+        <p style="font-size:12px;color:var(--grey);margin-top:10px">Нажимая кнопку, вы соглашаетесь на обработку персональных данных.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>© 2026 ЗАО АМКОДОР-УНИКАБ • Энергомеханический отдел • Инженер-механик Геннадий • vlasov@unikab.by</footer>
+<div id="toast">✅ Заявка отправлена! Механик свяжется с вами.</div>
+<script>
+document.getElementById('leadForm').addEventListener('submit',function(e){
+  e.preventDefault();
+  var t=document.getElementById('toast'); t.style.display='block';
+  this.reset(); setTimeout(()=>t.style.display='none',4000);
+});
+document.querySelectorAll('#menu a').forEach(a=>a.addEventListener('click',()=>document.getElementById('menu').classList.remove('open')));
+</script>
+</body>
+</html>
